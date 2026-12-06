@@ -30,8 +30,11 @@ class PatientCreatedEventNotifierTest extends TestCase
         $dispatcher->expects($this->once())
             ->method('dispatch')
             ->with(
-                $this->callback(static fn($event): bool => $event instanceof PatientCreatedEvent
-                    && $event->getPatientData() === $row),
+                $this->callback(static function($event) use ($row): bool {
+                    self::assertInstanceOf(PatientCreatedEvent::class, $event);
+                    self::assertSame($row, $event->getPatientData());
+                    return true;
+                }),
                 PatientCreatedEvent::EVENT_HANDLE,
             );
         $logger->expects($this->never())->method('error');

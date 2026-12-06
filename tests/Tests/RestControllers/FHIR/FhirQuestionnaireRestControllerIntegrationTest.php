@@ -68,8 +68,7 @@ class FhirQuestionnaireRestControllerIntegrationTest extends TestCase
         $questionnaireService = new FhirQuestionnaireService();
         $questionnaireService->addMappedService($formService);
         $controller = new FhirQuestionnaireRestController(ServiceContainer::getLogger(), $questionnaireService);
-        $request = $this->createMock(HttpRestRequest::class);
-        $response = $controller->one($request, $uuid);
+        $response = $controller->one($this->createMock(HttpRestRequest::class), $uuid);
 
         $this->assertEquals(Response::HTTP_OK, $response->getStatusCode(), "Expected valid response");
         $response->getBody()->rewind();

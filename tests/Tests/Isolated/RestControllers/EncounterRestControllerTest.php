@@ -74,7 +74,11 @@ class EncounterRestControllerTest extends TestCase
             ->method('insertEncounter')
             ->with(
                 'patient-uuid',
-                $this->callback(fn(array $data): bool => $data['user'] === 'admin' && $data['group'] === 'Default')
+                $this->callback(function(array $data): bool {
+                    $this->assertSame('admin', $data['user']);
+                    $this->assertSame('Default', $data['group']);
+                    return true;
+                })
             )
             ->willReturn($result);
 

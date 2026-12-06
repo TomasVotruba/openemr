@@ -119,9 +119,7 @@ class ControllerEditTest extends TestCase
     public function testActionSubmitIntervals(): void
     {
         $_POST['id'] = 'test_rule_id';
-
-        $ruleMock = $this->createMock(Rule::class);
-        $this->ruleManagerMock->method('getRule')->with('test_rule_id')->willReturn($ruleMock);
+        $this->ruleManagerMock->method('getRule')->with('test_rule_id')->willReturn($this->createMock(Rule::class));
 
         $this->controller->_action_submit_intervals();
         $this->assertMatchesRegularExpression('/index\.php\?action=detail!view&id=test_rule_id/', $this->controller->viewBean->_redirect);

@@ -122,7 +122,6 @@ class ViewRendererListenerTest extends TestCase
 
     private function buildViewEvent(Request $request, mixed $controllerResult): ViewEvent
     {
-        $kernel = $this->createMock(HttpKernelInterface::class);
-        return new ViewEvent($kernel, $request, HttpKernelInterface::MAIN_REQUEST, $controllerResult);
+        return new ViewEvent($this->createMock(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST, $controllerResult);
     }
 }

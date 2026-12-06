@@ -19,8 +19,7 @@ class LocalApiAuthorizationControllerTest extends TestCase
 {
     private function getLocalApiAuthorizationController(): LocalApiAuthorizationController
     {
-        $mockLogger = $this->createMock(LoggerInterface::class);
-        return new LocalApiAuthorizationController($mockLogger, new OEGlobalsBag());
+        return new LocalApiAuthorizationController($this->createMock(LoggerInterface::class), new OEGlobalsBag());
     }
     public function testShouldProcessRequest(): void
     {
@@ -42,8 +41,7 @@ class LocalApiAuthorizationControllerTest extends TestCase
     public function testAuthorizeRequest(): void
     {
         $globalsBag = new OEGlobalsBag();
-        $mockLogger = $this->createMock(LoggerInterface::class);
-        $controller = new LocalApiAuthorizationController($mockLogger, $globalsBag);
+        $controller = new LocalApiAuthorizationController($this->createMock(LoggerInterface::class), $globalsBag);
         $uuid = '123e4567-e89b-12d3-a456-426614174000'; // Example UUID
         $userId = 1;
         $userUsername = "testuser";

@@ -47,7 +47,10 @@ class ObservationExtractorIsolatedTest extends TestCase
         $response = self::withLinkIds(self::phq9Response(), [$long, $atLimit]);
         $logger = $this->createMock(LoggerInterface::class);
         $logger->expects($this->once())->method('warning')
-            ->with($this->stringContains('linkId is longer than'), $this->callback(fn(array $context): bool => $context['bytes'] === 256));
+            ->with($this->stringContains('linkId is longer than'), $this->callback(function(array $context): bool {
+                $this->assertSame(256, $context['bytes']);
+                return true;
+            }));
 
         $observations = ObservationExtractor::extract($questionnaire, $response, $logger);
         $linkIds = array_map(fn(ExtractedObservation $o): string => $o->rule->linkId, $observations);

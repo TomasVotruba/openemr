@@ -128,8 +128,7 @@ class SessionCleanupListenerTest extends TestCase
 
     private function createTerminateEvent(HttpRestRequest $request): TerminateEvent
     {
-        $kernel = $this->createMock(HttpKernelInterface::class);
         $response = new Response();
-        return new TerminateEvent($kernel, $request, $response);
+        return new TerminateEvent($this->createMock(HttpKernelInterface::class), $request, $response);
     }
 }

@@ -46,8 +46,7 @@ class AuthorizationClientRegistrationNegativeTest extends TestCase
     private function getMockKernel(): OEHttpKernel
     {
         $dispatcher = new EventDispatcher();
-        $controller = $this->createMock(ControllerResolverInterface::class);
-        $kernel = new OEHttpKernel($dispatcher, $controller);
+        $kernel = new OEHttpKernel($dispatcher, $this->createMock(ControllerResolverInterface::class));
         $projectDir = is_string($GLOBALS['webserver_root'] ?? null) ? $GLOBALS['webserver_root'] : dirname(__DIR__, 3);
         $webRoot = is_string($GLOBALS['webroot'] ?? null) ? $GLOBALS['webroot'] : '';
         $kernel->getGlobalsBag()->set('kernel', new Kernel($projectDir, $webRoot, $dispatcher));

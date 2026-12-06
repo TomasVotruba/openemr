@@ -337,12 +337,11 @@ class OEIdTokenResponseTest extends TestCase
     private function createMockResponse(): ResponseInterface&MockObject
     {
         $response = $this->createMock(ResponseInterface::class);
-        $stream = $this->createMock(StreamInterface::class);
 
         $response->method('withStatus')->willReturnSelf();
         $response->method('withHeader')->willReturnSelf();
         $response->method('withBody')->willReturnSelf();
-        $response->method('getBody')->willReturn($stream);
+        $response->method('getBody')->willReturn($this->createMock(StreamInterface::class));
 
         return $response;
     }

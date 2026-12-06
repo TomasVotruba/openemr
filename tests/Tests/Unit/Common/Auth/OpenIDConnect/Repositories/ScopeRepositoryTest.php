@@ -79,7 +79,7 @@ class ScopeRepositoryTest extends TestCase
         $serverScopeListEntity = $this->getMockBuilder(ServerScopeListEntity::class)
             ->onlyMethods(['getAllSupportedScopesList'])
             ->getMock();
-        $serverScopeListEntity->expects($this->any())
+        $serverScopeListEntity
             ->method('getAllSupportedScopesList')
             ->willReturn([
                 "user/Patient.cruds"
@@ -154,7 +154,7 @@ class ScopeRepositoryTest extends TestCase
         $serverScopeListEntity = $this->getMockBuilder(ServerScopeListEntity::class)
             ->onlyMethods(['getAllSupportedScopesList'])
             ->getMock();
-        $serverScopeListEntity->expects($this->any())
+        $serverScopeListEntity
             ->method('getAllSupportedScopesList')
             ->willReturn([
                 "patient/Patient.read",
@@ -363,7 +363,7 @@ class ScopeRepositoryTest extends TestCase
         $serverScopeListEntity = $this->getMockBuilder(ServerScopeListEntity::class)
             ->onlyMethods(['getAllSupportedScopesList'])
             ->getMock();
-        $serverScopeListEntity->expects($this->any())
+        $serverScopeListEntity
             ->method('getAllSupportedScopesList')
             ->willReturn([
                 "system/Patient.cruds"

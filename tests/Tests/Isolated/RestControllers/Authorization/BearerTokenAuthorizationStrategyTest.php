@@ -147,10 +147,7 @@ class BearerTokenAuthorizationStrategyTest extends TestCase
 
     public function getBearerTokenAuthorizationStrategy(HttpRestRequest $request): BearerTokenAuthorizationStrategy
     {
-        // TODO: @adunsulag do we want to assert any of the audit logger events?
-        $auditLogger = $this->createMock(EventAuditLogger::class);
-        $mockLogger = $this->createMock(LoggerInterface::class);
-        $strategy = new BearerTokenAuthorizationStrategy(new OEGlobalsBag(), $auditLogger, $mockLogger);
+        $strategy = new BearerTokenAuthorizationStrategy(new OEGlobalsBag(), $this->createMock(EventAuditLogger::class), $this->createMock(LoggerInterface::class));
         $strategy->setClientRepository($this->clientRepositoryReturning($this->enabledClient(true)));
         return $strategy;
     }
@@ -647,8 +644,7 @@ class BearerTokenAuthorizationStrategyTest extends TestCase
 
     public function testGetUuidUserAccountFactory(): void
     {
-        $request = $this->createMock(HttpRestRequest::class);
-        $strategy = $this->getBearerTokenAuthorizationStrategy($request);
+        $strategy = $this->getBearerTokenAuthorizationStrategy($this->createMock(HttpRestRequest::class));
         $uuidUserAccountClass = $strategy->getUuidUserAccountFactory()(1);
         $this->assertInstanceOf(UuidUserAccount::class, $uuidUserAccountClass, "Expected UuidUserAccount instance");
     }

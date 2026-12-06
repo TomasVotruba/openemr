@@ -39,15 +39,14 @@ class SMARTAuthorizationControllerTest extends TestCase
     {
         CsrfUtils::setupCsrfKey($session);
         $request->request->set("csrf_token", CsrfUtils::collectCsrfToken($session, "oauth2")); // Simulate a CSRF token in the request
-        $session->set("user_id", 1); // Simulate a user ID being set in the session
-        $mockLogger = $this->createMock(LoggerInterface::class);
+        $session->set("user_id", 1);
         $kernel = $this->createMock(OEHttpKernel::class);
         $kernel->method('getGlobalsBag')
             ->willReturn(new OEGlobalsBag([]));
         $kernel->method('getEventDispatcher')
             ->willReturn(new EventDispatcher());
         $kernel->method('getSystemLogger')
-            ->willReturn($mockLogger);
+            ->willReturn($this->createMock(LoggerInterface::class));
         return new SMARTAuthorizationController(
             $session,
             $kernel,
@@ -207,14 +206,13 @@ class SMARTAuthorizationControllerTest extends TestCase
         $request = HttpRestRequest::create("/apis/default/fhir/Patient", "GET");
         $session = $this->getMockSessionForRequest($request);
         $session->set("scopes", "openid " . SmartLaunchController::CLIENT_APP_STANDALONE_LAUNCH_SCOPE);
-        $mockLogger = $this->createMock(LoggerInterface::class);
         $kernel = $this->createMock(OEHttpKernel::class);
         $kernel->method('getGlobalsBag')
             ->willReturn(new OEGlobalsBag([]));
         $kernel->method('getEventDispatcher')
             ->willReturn($this->createMock(EventDispatcher::class));
         $kernel->method('getSystemLogger')
-            ->willReturn($mockLogger);
+            ->willReturn($this->createMock(LoggerInterface::class));
         $controller = new SMARTAuthorizationController(
             $session,
             $kernel,
@@ -231,10 +229,9 @@ class SMARTAuthorizationControllerTest extends TestCase
         $request = HttpRestRequest::create("/apis/default/fhir/Patient", "GET");
         $session = $this->getMockSessionForRequest($request);
         $session->set("scopes", "");
-        $mockLogger = $this->createMock(LoggerInterface::class);
         $kernel = $this->createMock(OEHttpKernel::class);
         $kernel->method("getSystemLogger")
-            ->willReturn($mockLogger);
+            ->willReturn($this->createMock(LoggerInterface::class));
         $kernel->method("getEventDispatcher")
             ->willReturn($this->createMock(EventDispatcherInterface::class));
 
@@ -255,14 +252,13 @@ class SMARTAuthorizationControllerTest extends TestCase
         $session = $this->getMockSessionForRequest($request);
         $session->set("scopes", "openid " . SmartLaunchController::CLIENT_APP_STANDALONE_LAUNCH_SCOPE);
         $session->set("puuid", "123e4567-e89b-12d3-a456-426614174000");
-        $mockLogger = $this->createMock(LoggerInterface::class);
         $kernel = $this->createMock(OEHttpKernel::class);
         $kernel->method('getGlobalsBag')
             ->willReturn(new OEGlobalsBag([]));
         $kernel->method('getEventDispatcher')
             ->willReturn($this->createMock(EventDispatcher::class));
         $kernel->method('getSystemLogger')
-            ->willReturn($mockLogger);
+            ->willReturn($this->createMock(LoggerInterface::class));
         $controller = new SMARTAuthorizationController(
             $session,
             $kernel,
@@ -278,7 +274,6 @@ class SMARTAuthorizationControllerTest extends TestCase
     {
         $request = HttpRestRequest::create("/apis/default/fhir/Patient", "GET");
         $session = $this->getMockSessionForRequest($request);
-        $mockLogger = $this->createMock(LoggerInterface::class);
         $twigVars = ['action' => 'patient-select'];
         $twigName = 'smart/ehr-launch-auto-submit.twig.json';
         $dispatcher = $this->createMock(EventDispatcher::class);
@@ -299,7 +294,7 @@ class SMARTAuthorizationControllerTest extends TestCase
         $kernel->method('getEventDispatcher')
             ->willReturn($dispatcher);
         $kernel->method('getSystemLogger')
-            ->willReturn($mockLogger);
+            ->willReturn($this->createMock(LoggerInterface::class));
         $controller = new SMARTAuthorizationController(
             $session,
             $kernel,

@@ -77,13 +77,12 @@ class FhirQuestionnaireResponseRestControllerIntegrationTest extends TestCase
         $this->assertTrue($result->isValid(), "Failed creating patient_data record");
         $patientIds = $result->getFirstDataResult();
         $questionnaireResponseUuid = $this->createQuestionnaireResponseForQuestionnaire($patientIds['pid'], $patientIds['uuid'], "PHQ-9 Example", null);
-        $restRequest = $this->createMock(HttpRestRequest::class);
         $dispatcher = new EventDispatcher();
         $fhirService = new FhirQuestionnaireResponseService();
         $fhirService->addMappedService(new FhirQuestionnaireResponseFormService());
         $fhirService->setEventDispatcher($dispatcher);
         $controller = new FhirQuestionnaireResponseRestController($fhirService);
-        $response = $controller->one($restRequest, $questionnaireResponseUuid);
+        $response = $controller->one($this->createMock(HttpRestRequest::class), $questionnaireResponseUuid);
         $this->assertEquals(Response::HTTP_OK, $response->getStatusCode());
         $contents = $response->getBody()->getContents();
         $this->assertNotEmpty($contents, "Response body should not be empty");
@@ -107,13 +106,12 @@ class FhirQuestionnaireResponseRestControllerIntegrationTest extends TestCase
         $this->assertTrue($result->isValid(), "Failed creating patient_data record");
         $patientIds = $result->getFirstDataResult();
         $questionnaireResponseUuid = $this->createQuestionnaireResponseForQuestionnaire($patientIds['pid'], $patientIds['uuid'], "PHQ-9 Example", null);
-        $restRequest = $this->createMock(HttpRestRequest::class);
         $fhirService = new FhirQuestionnaireResponseService();
         $fhirService->addMappedService(new FhirQuestionnaireResponseFormService());
         $dispatcher = new EventDispatcher();
         $fhirService->setEventDispatcher($dispatcher);
         $controller = new FhirQuestionnaireResponseRestController($fhirService);
-        $response = $controller->list($restRequest);
+        $response = $controller->list($this->createMock(HttpRestRequest::class));
 
 
         $this->assertEquals(Response::HTTP_OK, $response->getStatusCode());

@@ -101,11 +101,7 @@ class TelemetryServiceTest extends TestCase
 
     public function testReportClickEventReturnsErrorForMissingEventType(): void
     {
-        $mockRepository = $this->createMock(TelemetryRepository::class);
-        $mockVersionService = $this->createMock(VersionServiceInterface::class);
-        $mockLogger = $this->createMock(LoggerInterface::class);
-
-        $telemetryService = new TelemetryService($mockRepository, $mockVersionService, $mockLogger);
+        $telemetryService = new TelemetryService($this->createMock(TelemetryRepository::class), $this->createMock(VersionServiceInterface::class), $this->createMock(LoggerInterface::class));
 
         $data = [
             'eventLabel' => 'test-label',
@@ -121,11 +117,7 @@ class TelemetryServiceTest extends TestCase
 
     public function testReportClickEventReturnsErrorForMissingEventLabel(): void
     {
-        $mockRepository = $this->createMock(TelemetryRepository::class);
-        $mockVersionService = $this->createMock(VersionServiceInterface::class);
-        $mockLogger = $this->createMock(LoggerInterface::class);
-
-        $telemetryService = new TelemetryService($mockRepository, $mockVersionService, $mockLogger);
+        $telemetryService = new TelemetryService($this->createMock(TelemetryRepository::class), $this->createMock(VersionServiceInterface::class), $this->createMock(LoggerInterface::class));
 
         $data = [
             'eventType' => 'click',
@@ -141,11 +133,7 @@ class TelemetryServiceTest extends TestCase
 
     public function testReportClickEventReturnsErrorForEmptyEventType(): void
     {
-        $mockRepository = $this->createMock(TelemetryRepository::class);
-        $mockVersionService = $this->createMock(VersionServiceInterface::class);
-        $mockLogger = $this->createMock(LoggerInterface::class);
-
-        $telemetryService = new TelemetryService($mockRepository, $mockVersionService, $mockLogger);
+        $telemetryService = new TelemetryService($this->createMock(TelemetryRepository::class), $this->createMock(VersionServiceInterface::class), $this->createMock(LoggerInterface::class));
 
         $data = [
             'eventType' => '',
@@ -163,10 +151,9 @@ class TelemetryServiceTest extends TestCase
     public function testReportClickEventSuccessfullyReportsEvent(): void
     {
         $mockRepository = $this->createMock(TelemetryRepository::class);
-        $mockVersionService = $this->createMock(VersionServiceInterface::class);
         $mockLogger = $this->createMock(LoggerInterface::class);
 
-        $telemetryService = new TelemetryService($mockRepository, $mockVersionService, $mockLogger);
+        $telemetryService = new TelemetryService($mockRepository, $this->createMock(VersionServiceInterface::class), $mockLogger);
 
         $data = [
             'eventType' => 'click',
@@ -209,10 +196,9 @@ class TelemetryServiceTest extends TestCase
     public function testReportClickEventReturnsErrorWhenRepositoryFails(): void
     {
         $mockRepository = $this->createMock(TelemetryRepository::class);
-        $mockVersionService = $this->createMock(VersionServiceInterface::class);
         $mockLogger = $this->createMock(LoggerInterface::class);
 
-        $telemetryService = new TelemetryService($mockRepository, $mockVersionService, $mockLogger);
+        $telemetryService = new TelemetryService($mockRepository, $this->createMock(VersionServiceInterface::class), $mockLogger);
 
         $data = [
             'eventType' => 'click',
@@ -248,10 +234,9 @@ class TelemetryServiceTest extends TestCase
     public function testReportClickEventStripsQueryParameters(): void
     {
         $mockRepository = $this->createMock(TelemetryRepository::class);
-        $mockVersionService = $this->createMock(VersionServiceInterface::class);
         $mockLogger = $this->createMock(LoggerInterface::class);
 
-        $telemetryService = new TelemetryService($mockRepository, $mockVersionService, $mockLogger);
+        $telemetryService = new TelemetryService($mockRepository, $this->createMock(VersionServiceInterface::class), $mockLogger);
 
         $data = [
             'eventType' => 'click',
@@ -264,7 +249,10 @@ class TelemetryServiceTest extends TestCase
         $mockRepository->expects($this->once())
             ->method('saveTelemetryEvent')
             ->with(
-                $this->callback(fn($eventData): bool => $eventData['eventUrl'] === 'http://example.com/test'),
+                $this->callback(function($eventData): bool {
+                    $this->assertSame('http://example.com/test', $eventData['eventUrl']);
+                    return true;
+                }),
                 $this->isType('string')
             )
             ->willReturn(true);
@@ -277,13 +265,12 @@ class TelemetryServiceTest extends TestCase
     public function testReportClickEventWithNormalizeUrlEnabled(): void
     {
         $mockRepository = $this->createMock(TelemetryRepository::class);
-        $mockVersionService = $this->createMock(VersionServiceInterface::class);
         $mockLogger = $this->createMock(LoggerInterface::class);
 
         // Set up a Kernel with webroot to test URL normalization
         $telemetryService = new TelemetryService(
             $mockRepository,
-            $mockVersionService,
+            $this->createMock(VersionServiceInterface::class),
             $mockLogger,
             globals: self::globalsWithWebRoot('/openemr'),
         );
@@ -299,7 +286,10 @@ class TelemetryServiceTest extends TestCase
         $mockRepository->expects($this->once())
             ->method('saveTelemetryEvent')
             ->with(
-                $this->callback(fn($eventData): bool => $eventData['eventUrl'] === '/interface/test#section'),
+                $this->callback(function($eventData): bool {
+                    $this->assertSame('/interface/test#section', $eventData['eventUrl']);
+                    return true;
+                }),
                 $this->isType('string')
             )
             ->willReturn(true);
@@ -315,10 +305,9 @@ class TelemetryServiceTest extends TestCase
     public function testReportClickEventHandlesMissingOptionalFields(): void
     {
         $mockRepository = $this->createMock(TelemetryRepository::class);
-        $mockVersionService = $this->createMock(VersionServiceInterface::class);
         $mockLogger = $this->createMock(LoggerInterface::class);
 
-        $telemetryService = new TelemetryService($mockRepository, $mockVersionService, $mockLogger);
+        $telemetryService = new TelemetryService($mockRepository, $this->createMock(VersionServiceInterface::class), $mockLogger);
 
         $data = [
             'eventType' => 'click',
@@ -330,10 +319,13 @@ class TelemetryServiceTest extends TestCase
         $mockRepository->expects($this->once())
             ->method('saveTelemetryEvent')
             ->with(
-                $this->callback(fn($eventData): bool => $eventData['eventType'] === 'click'
-                    && $eventData['eventLabel'] === 'test-label'
-                    && $eventData['eventUrl'] === ''
-                    && $eventData['eventTarget'] === ''),
+                $this->callback(function($eventData): bool {
+                    $this->assertSame('click', $eventData['eventType']);
+                    $this->assertSame('test-label', $eventData['eventLabel']);
+                    $this->assertSame('', $eventData['eventUrl']);
+                    $this->assertSame('', $eventData['eventTarget']);
+                    return true;
+                }),
                 $this->isType('string')
             )
             ->willReturn(true);
@@ -746,11 +738,7 @@ class TelemetryServiceTest extends TestCase
 
     public function testTrackApiRequestEventMethodSignature(): void
     {
-        $mockRepository = $this->createMock(TelemetryRepository::class);
-        $mockVersionService = $this->createMock(VersionServiceInterface::class);
-        $mockLogger = $this->createMock(LoggerInterface::class);
-
-        $telemetryService = new TelemetryService($mockRepository, $mockVersionService, $mockLogger);
+        $telemetryService = new TelemetryService($this->createMock(TelemetryRepository::class), $this->createMock(VersionServiceInterface::class), $this->createMock(LoggerInterface::class));
 
         // Verify method exists and is callable
         $this->assertTrue(method_exists($telemetryService, 'trackApiRequestEvent'));
@@ -774,13 +762,12 @@ class TelemetryServiceTest extends TestCase
     public function testReportClickEventNormalizesUrlWithoutWebroot(): void
     {
         $mockRepository = $this->createMock(TelemetryRepository::class);
-        $mockVersionService = $this->createMock(VersionServiceInterface::class);
         $mockLogger = $this->createMock(LoggerInterface::class);
 
         // Set up a Kernel with empty webroot to test the fallback behavior
         $telemetryService = new TelemetryService(
             $mockRepository,
-            $mockVersionService,
+            $this->createMock(VersionServiceInterface::class),
             $mockLogger,
             globals: self::globalsWithWebRoot(''),
         );
@@ -796,7 +783,10 @@ class TelemetryServiceTest extends TestCase
         $mockRepository->expects($this->once())
             ->method('saveTelemetryEvent')
             ->with(
-                $this->callback(fn($eventData): bool => $eventData['eventUrl'] === '/interface/main/calendar/index.php#calendar'),
+                $this->callback(function($eventData): bool {
+                    $this->assertSame('/interface/main/calendar/index.php#calendar', $eventData['eventUrl']);
+                    return true;
+                }),
                 $this->isType('string')
             )
             ->willReturn(true);
@@ -812,12 +802,11 @@ class TelemetryServiceTest extends TestCase
     public function testReportClickEventNormalizesUrlWithFragmentOnly(): void
     {
         $mockRepository = $this->createMock(TelemetryRepository::class);
-        $mockVersionService = $this->createMock(VersionServiceInterface::class);
         $mockLogger = $this->createMock(LoggerInterface::class);
 
         $telemetryService = new TelemetryService(
             $mockRepository,
-            $mockVersionService,
+            $this->createMock(VersionServiceInterface::class),
             $mockLogger,
             globals: self::globalsWithWebRoot('/openemr'),
         );
@@ -834,7 +823,10 @@ class TelemetryServiceTest extends TestCase
         $mockRepository->expects($this->once())
             ->method('saveTelemetryEvent')
             ->with(
-                $this->callback(fn($eventData): bool => $eventData['eventUrl'] === '#section-navigation'),
+                $this->callback(function($eventData): bool {
+                    $this->assertSame('#section-navigation', $eventData['eventUrl']);
+                    return true;
+                }),
                 $this->isType('string')
             )
             ->willReturn(true);
@@ -901,7 +893,10 @@ class TelemetryServiceTest extends TestCase
             ->method('error')
             ->with(
                 'Telemetry usage report request failed',
-                $this->callback(fn(array $context): bool => ($context['exception'] ?? null) instanceof ConnectException)
+                $this->callback(function(array $context): bool {
+                    $this->assertInstanceOf(ConnectException::class, ($context['exception'] ?? null));
+                    return true;
+                })
             );
 
         $result = $telemetryService->reportUsageData();

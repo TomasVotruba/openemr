@@ -105,7 +105,10 @@ class GeneratorUB04X12Test extends TestCase
         $batch = new BillingClaimBatch('.txt', ['claims' => [$claim]]);
         $logger = $this->createMock(BillingLogger::class);
         $logger->expects($this->once())->method('appendToLog')->with($this->callback(
-            static fn (string $log): bool => str_contains($log, '*** Error: Missing or invalid Type of Bill (UB-04 box 4)!') === $expectError
+            static function (string $log) use ($expectError): bool {
+                self::assertSame($expectError, str_contains($log, '*** Error: Missing or invalid Type of Bill (UB-04 box 4)!'));
+                return true;
+            }
         ));
         $generator = new GeneratorUB04X12('validate');
         $generator->setLogger($logger);

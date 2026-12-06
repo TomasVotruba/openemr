@@ -602,7 +602,11 @@ class ReviewQueueServiceIsolatedTest extends TestCase
         $this->trail->failure = new \RuntimeException('audit database unavailable');
         $this->logger->expects($this->once())->method('error')->with(
             $this->stringContains('audit log entry could not be written'),
-            $this->callback(static fn(array $context): bool => ($context['to'] ?? null) === 'pending' && ($context['exception'] ?? null) instanceof \RuntimeException)
+            $this->callback(static function(array $context): bool {
+                self::assertSame('pending', ($context['to'] ?? null));
+                self::assertInstanceOf(\RuntimeException::class, ($context['exception'] ?? null));
+                return true;
+            })
         );
 
         $request = $this->service()->submit($this->profile(), $this->patient());
@@ -626,7 +630,10 @@ class ReviewQueueServiceIsolatedTest extends TestCase
         $this->trail->failure = new \RuntimeException('audit database unavailable');
         $this->logger->expects($this->once())->method('error')->with(
             $this->stringContains('refused but the audit log entry could not be written'),
-            $this->callback(static fn(array $context): bool => ($context['reason'] ?? null) === 'TooLarge (413)')
+            $this->callback(static function(array $context): bool {
+                self::assertSame('TooLarge (413)', ($context['reason'] ?? null));
+                return true;
+            })
         );
 
         $this->service()->recordRefusal(7, $this->patient(), ReviewType::FhirWrite, new FhirResourceType('QuestionnaireResponse'), 'client-abc', 'TooLarge (413)');
@@ -781,7 +788,10 @@ class ReviewQueueServiceIsolatedTest extends TestCase
         $this->trail->failure = new \RuntimeException('audit database unavailable');
         $this->logger->expects($this->once())->method('error')->with(
             $this->stringContains('read but the audit log entry could not be written'),
-            $this->callback(static fn(array $context): bool => ($context['request_ids'] ?? null) === [$request->id])
+            $this->callback(static function(array $context) use ($request): bool {
+                self::assertSame([$request->id], ($context['request_ids'] ?? null));
+                return true;
+            })
         );
 
         $service->recordAccess([$request], $this->patient());

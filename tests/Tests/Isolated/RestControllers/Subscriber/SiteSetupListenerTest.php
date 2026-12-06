@@ -197,9 +197,8 @@ class SiteSetupListenerTest extends TestCase
     public function testOnKernelRequestIgnoresNonHttpRestRequest(): void
     {
         $listener = new TestableSiteSetupListener();
-        $kernel = $this->createMock(HttpKernelInterface::class);
         $request = Request::create('/default/api/patient');
-        $event = new RequestEvent($kernel, $request, HttpKernelInterface::MAIN_REQUEST);
+        $event = new RequestEvent($this->createMock(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST);
 
         // Should return early without throwing — the request is not an HttpRestRequest
         $listener->onKernelRequest($event);
@@ -418,13 +417,12 @@ class SiteSetupListenerTest extends TestCase
         array $headers = [],
         array $server = []
     ): RequestEvent {
-        $kernel = $this->createMock(HttpKernelInterface::class);
         $server = array_merge(['REQUEST_URI' => $uri], $server);
         $request = new HttpRestRequest(server: $server);
         foreach ($headers as $name => $value) {
             $request->headers->set($name, $value);
         }
-        return new RequestEvent($kernel, $request, HttpKernelInterface::MAIN_REQUEST);
+        return new RequestEvent($this->createMock(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST);
     }
 
     private function resetSessionWrapperFactorySingleton(): void

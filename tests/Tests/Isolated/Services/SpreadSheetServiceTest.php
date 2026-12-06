@@ -150,12 +150,9 @@ class SpreadSheetServiceTest extends TestCase
 
         // Initialize the service by calling buildSpreadsheet first
         $mockService->buildSpreadsheet();
-
-        // Mock getActiveSheet to return a mock worksheet object
-        $mockSheet = $this->createMock(\PhpOffice\PhpSpreadsheet\Worksheet\Worksheet::class);
         $mockService->expects($this->once())
             ->method('getActiveSheet')
-            ->willReturn($mockSheet);
+            ->willReturn($this->createMock(\PhpOffice\PhpSpreadsheet\Worksheet\Worksheet::class));
 
         // Mock setHeaders to be called once
         $mockService->expects($this->once())

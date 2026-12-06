@@ -48,11 +48,9 @@ class ClientCredentialsGrantMisconfigTest extends TestCase
             'https://oauth.example/token'
         );
 
-        $request = $this->createMock(\Psr\Http\Message\ServerRequestInterface::class);
-
         $method = new ReflectionMethod($grant, 'getClientCredentials');
         try {
-            $method->invoke($grant, $request);
+            $method->invoke($grant, $this->createMock(\Psr\Http\Message\ServerRequestInterface::class));
             $this->fail('Expected OAuthServerException when jwtAuthService is not set');
         } catch (OAuthServerException $e) {
             $this->assertSame('invalid_request', $e->getErrorType());
@@ -71,11 +69,9 @@ class ClientCredentialsGrantMisconfigTest extends TestCase
             'https://oauth.example/token'
         );
 
-        $request = $this->createMock(\Psr\Http\Message\ServerRequestInterface::class);
-
         $method = new ReflectionMethod($grant, 'validateClient');
         try {
-            $method->invoke($grant, $request);
+            $method->invoke($grant, $this->createMock(\Psr\Http\Message\ServerRequestInterface::class));
             $this->fail('Expected OAuthServerException when jwtAuthService is not set');
         } catch (OAuthServerException $e) {
             $this->assertSame('invalid_request', $e->getErrorType());

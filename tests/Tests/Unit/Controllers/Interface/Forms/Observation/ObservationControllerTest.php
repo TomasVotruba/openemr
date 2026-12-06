@@ -342,7 +342,11 @@ class ObservationControllerTest extends TestCase
         $this->mockFormService->method('hasFormPermission')->with('observation')->willReturn(true);
         $this->mockObservationService->expects($this->once())
             ->method('searchAndPopulateChildObservations')
-            ->with($this->callback(fn(array $search): bool => $search['encounter'] === 789 && $search['pid'] === 123))
+            ->with($this->callback(function(array $search): bool {
+                $this->assertSame(789, $search['encounter']);
+                $this->assertSame(123, $search['pid']);
+                return true;
+            }))
             ->willReturn(new ProcessingResult());
         $this->mockTwig->method('render')->willReturn('');
 
@@ -583,7 +587,11 @@ class ObservationControllerTest extends TestCase
         $this->mockObservationService->method('getNewObservationTemplate')->willReturn(['id' => 0, 'form_id' => 0, 'sub_observations' => []]);
         $this->mockObservationService->expects($this->once())
             ->method('saveObservation')
-            ->with($this->callback(fn(array $observation): bool => $observation['form_id'] === 77 && $observation['encounter'] === 789))
+            ->with($this->callback(function(array $observation): bool {
+                $this->assertSame(77, $observation['form_id']);
+                $this->assertSame(789, $observation['encounter']);
+                return true;
+            }))
             ->willReturn(['id' => 1, 'form_id' => 77, 'sub_observations' => []]);
 
         $this->controller->processEnhancedFormSave(77, ['observation_id' => 0, 'code' => 'TEST001', 'ob_type' => 'survey', 'date' => '2024-01-01 10:00']);
@@ -597,7 +605,10 @@ class ObservationControllerTest extends TestCase
         $this->mockObservationService->method('getNewObservationTemplate')->willReturn(['id' => 0, 'form_id' => 0, 'sub_observations' => []]);
         $this->mockObservationService->expects($this->once())
             ->method('saveObservation')
-            ->with($this->callback(fn(array $observation): bool => $observation['form_id'] === 0))
+            ->with($this->callback(function(array $observation): bool {
+                $this->assertSame(0, $observation['form_id']);
+                return true;
+            }))
             ->willReturn(['id' => 1, 'form_id' => 9]);
 
         $this->controller->processEnhancedFormSave(-1, ['observation_id' => 0, 'code' => 'TEST001', 'date' => '2024-01-01 10:00']);

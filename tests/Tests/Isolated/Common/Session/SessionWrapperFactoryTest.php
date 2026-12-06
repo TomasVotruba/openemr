@@ -147,9 +147,7 @@ class SessionWrapperFactoryTest extends TestCase
     public function testIsSessionActiveReturnsTrueWithActiveSession(): void
     {
         $factory = SessionWrapperFactory::getInstance();
-
-        $mockSession = $this->createMock(SessionInterface::class);
-        $factory->setActiveSession($mockSession);
+        $factory->setActiveSession($this->createMock(SessionInterface::class));
 
         $this->assertTrue(
             $factory->isSessionActive(),
@@ -613,11 +611,9 @@ class SessionWrapperFactoryTest extends TestCase
     public function testSetActiveSessionOverridesPreviousSession(): void
     {
         $factory = SessionWrapperFactory::getInstance();
-
-        $firstSession = $this->createMock(SessionInterface::class);
         $secondSession = $this->createMock(SessionInterface::class);
 
-        $factory->setActiveSession($firstSession);
+        $factory->setActiveSession($this->createMock(SessionInterface::class));
         $factory->setActiveSession($secondSession);
 
         $this->assertSame(

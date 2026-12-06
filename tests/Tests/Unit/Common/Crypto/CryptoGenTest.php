@@ -874,9 +874,7 @@ final class CryptoGenTest extends TestCase
         // Second call: key still empty after attempted creation
         $mockCryptoGen->expects($this->once())
             ->method('sqlQueryNoLog')
-            ->willReturnOnConsecutiveCalls(
-                ['value' => '']  // Key doesn't exist on initial query
-            );
+            ->willReturn(['value' => '']); // Key doesn't exist on initial query
 
         $mockCryptoGen->expects($this->once())
             ->method('createDatabaseKey')

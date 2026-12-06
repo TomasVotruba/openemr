@@ -41,7 +41,6 @@ class FhirQuestionnaireResponseRestControllerTest extends TestCase
 
     public function testList(): void
     {
-        $restRequest = $this->createMock(HttpRestRequest::class);
         $fhirResponse = new FHIRQuestionnaireResponse();
         $fhirResponse->setId(new FHIRId("example-questionnaireresponse-id"));
 
@@ -56,7 +55,7 @@ class FhirQuestionnaireResponseRestControllerTest extends TestCase
             ->method('getAll')
             ->willReturn($processingResult);
         $controller = new FhirQuestionnaireResponseRestController($fhirService);
-        $response = $controller->list($restRequest);
+        $response = $controller->list($this->createMock(HttpRestRequest::class));
 
 
         $this->assertEquals(Response::HTTP_OK, $response->getStatusCode());

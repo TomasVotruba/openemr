@@ -85,7 +85,6 @@ class FhirQuestionnaireRestControllerTest extends TestCase
      */
     private function readOneWithPatientBinding(bool $isPatientRequest): ResponseInterface
     {
-        $logger = $this->createMock(SystemLogger::class);
         $resourceService = $this->createMock(FhirQuestionnaireService::class);
         $restRequest = $this->createMock(HttpRestRequest::class);
         $restRequest->method('isPatientRequest')->willReturn($isPatientRequest);
@@ -108,7 +107,7 @@ class FhirQuestionnaireRestControllerTest extends TestCase
             ->with('example-questionnaire-id')
             ->willReturn($processingResult);
 
-        $controller = new FhirQuestionnaireRestController($logger, $resourceService);
+        $controller = new FhirQuestionnaireRestController($this->createMock(SystemLogger::class), $resourceService);
 
         return $controller->one($restRequest, $fhirQuestionnaire->getId()->getValue());
     }
@@ -125,7 +124,6 @@ class FhirQuestionnaireRestControllerTest extends TestCase
     public function testList(): void
     {
 
-        $logger = $this->createMock(SystemLogger::class);
         $resourceService = $this->createMock(FhirQuestionnaireService::class);
         $restRequest = $this->createMock(HttpRestRequest::class);
         $restRequest->expects($this->once())
@@ -150,7 +148,7 @@ class FhirQuestionnaireRestControllerTest extends TestCase
         $resourceService->expects($this->once())
             ->method('getAll')
             ->willReturn($processingResult);
-        $controller = new FhirQuestionnaireRestController($logger, $resourceService);
+        $controller = new FhirQuestionnaireRestController($this->createMock(SystemLogger::class), $resourceService);
         $response = $controller->list($restRequest);
         $this->assertEquals(Response::HTTP_OK, $response->getStatusCode());
         $contents = $response->getBody()->getContents();

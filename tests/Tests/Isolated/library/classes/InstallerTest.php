@@ -293,12 +293,11 @@ class InstallerTest extends TestCase
     public function testUserDatabaseConnectionFailsWhenSqlStrictFails(): void
     {
         $mockInstaller = $this->createMockInstaller([], ['connect_to_database']);
-        $mockMysqli = $this->createMock(mysqli::class);
 
         $mockInstaller->expects($this->once())
             ->method('connect_to_database')
             ->with('localhost', 'openemr', 'openemr', '3306', 'openemr')
-            ->willReturn($mockMysqli);
+            ->willReturn($this->createMock(mysqli::class));
 
         $mockInstaller->expects($this->once())
             ->method('set_sql_strict')
@@ -313,12 +312,11 @@ class InstallerTest extends TestCase
     public function testUserDatabaseConnectionFailsWhenCollationFails(): void
     {
         $mockInstaller = $this->createMockInstaller([], ['connect_to_database']);
-        $mockMysqli = $this->createMock(mysqli::class);
 
         $mockInstaller->expects($this->once())
             ->method('connect_to_database')
             ->with('localhost', 'openemr', 'openemr', '3306', 'openemr')
-            ->willReturn($mockMysqli);
+            ->willReturn($this->createMock(mysqli::class));
 
         $mockInstaller->expects($this->once())
             ->method('set_sql_strict')
@@ -1984,8 +1982,8 @@ class InstallerTest extends TestCase
         $mockInstaller->expects($this->once())
             ->method('createTotpInstance')
             ->with(
-                $this->equalTo('my_secret_key_123'),
-                $this->equalTo('admin_user')
+                'my_secret_key_123',
+                'admin_user'
             )
             ->willReturn($mockTotp);
 
@@ -3642,7 +3640,6 @@ class InstallerTest extends TestCase
     public function testUpsertCustomGlobal(): void
     {
         $mockInstaller = $this->createMockInstaller();
-        $mockResult = $this->createMock(mysqli_result::class);
 
         $mockInstaller
             ->method('escapeSql')
@@ -3651,7 +3648,7 @@ class InstallerTest extends TestCase
         $mockInstaller
             ->method('execute_sql')
             ->with("REPLACE INTO globals ( gl_name, gl_index, gl_value ) VALUES ( 'test_monkey', '0', 'sure is' )")
-            ->willReturn($mockResult);
+            ->willReturn($this->createMock(mysqli_result::class));
         $mockInstaller->upsertCustomGlobals(['test_monkey' => ['index' => 0, 'value' => 'sure is']]);
     }
 

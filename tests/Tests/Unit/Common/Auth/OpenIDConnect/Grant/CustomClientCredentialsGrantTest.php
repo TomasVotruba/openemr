@@ -183,13 +183,12 @@ class CustomClientCredentialsGrantTest extends TestCase
         $grant->setAccessTokenRepository($this->getMockAccessTokenRepository($accessToken));
         $grant->setScopeRepository($this->getMockScopeRepository());
         $grant->setJWTAuthenticationService($this->createJwtAuthService($clientRepository));
-        $response = $this->createMock(ResponseTypeInterface::class);
 
         // if the issuer is invalid than we get a client authentication failed message
         $this->expectException(OAuthServerException::class);
         $this->expectExceptionMessage('The request is missing a required parameter, includes an invalid parameter value, includes a parameter more than once, or is otherwise malformed.');
 
-        $grant->respondToAccessTokenRequest($this->getMockServerRequestForJWT($jwt), $response, $ttl);
+        $grant->respondToAccessTokenRequest($this->getMockServerRequestForJWT($jwt), $this->createMock(ResponseTypeInterface::class), $ttl);
     }
 
     /**

@@ -36,19 +36,17 @@ final class GetPayinComponentParametersTest extends TestCase
     public function testThrowsOnInvalidJson(): void
     {
         $request = $this->buildRequest('not valid json');
-        $bag = $this->createMock(OEGlobalsBag::class);
 
         $this->expectException(JsonException::class);
-        GetPayinComponentParameters::parseRawRequest($request, $bag);
+        GetPayinComponentParameters::parseRawRequest($request, $this->createMock(OEGlobalsBag::class));
     }
 
     public function testThrowsOnEmptyBody(): void
     {
         $request = $this->buildRequest('');
-        $bag = $this->createMock(OEGlobalsBag::class);
 
         $this->expectException(JsonException::class);
-        GetPayinComponentParameters::parseRawRequest($request, $bag);
+        GetPayinComponentParameters::parseRawRequest($request, $this->createMock(OEGlobalsBag::class));
     }
 
     // ------- Amount validation -------
@@ -60,11 +58,10 @@ final class GetPayinComponentParametersTest extends TestCase
             'patientId' => '123',
             'encounters' => [],
         ], JSON_THROW_ON_ERROR));
-        $bag = $this->createMock(OEGlobalsBag::class);
 
         $this->expectException(UnexpectedValueException::class);
         $this->expectExceptionMessage('Payment amount must be positive');
-        GetPayinComponentParameters::parseRawRequest($request, $bag);
+        GetPayinComponentParameters::parseRawRequest($request, $this->createMock(OEGlobalsBag::class));
     }
 
     public function testThrowsOnNegativeAmount(): void
@@ -74,11 +71,10 @@ final class GetPayinComponentParametersTest extends TestCase
             'patientId' => '123',
             'encounters' => [],
         ], JSON_THROW_ON_ERROR));
-        $bag = $this->createMock(OEGlobalsBag::class);
 
         $this->expectException(UnexpectedValueException::class);
         $this->expectExceptionMessage('Payment amount must be positive');
-        GetPayinComponentParameters::parseRawRequest($request, $bag);
+        GetPayinComponentParameters::parseRawRequest($request, $this->createMock(OEGlobalsBag::class));
     }
 
     // ------- Happy path -------

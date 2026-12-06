@@ -239,8 +239,10 @@ final class TokenIntrospectionRestControllerClientAuthTest extends TestCase
                     $body = $psrRequest->getParsedBody();
                     return is_array($body) && ($body['client_assertion'] ?? null) === 'fake.jwt.signature';
                 }),
-                $this->callback(static fn(ClientEntity $client): bool
-                    => $client->getIdentifier() === self::TEST_CLIENT_ID),
+                $this->callback(static function(ClientEntity $client): bool {
+                    self::assertSame(self::TEST_CLIENT_ID, $client->getIdentifier());
+                    return true;
+                }),
             );
         $controller->setJWTClientAuthenticationService($jwtAuthService);
         $controller->setClientRepository($this->buildClientRepo([

@@ -150,15 +150,13 @@ class AuthorizationListenerTest extends TestCase
      */
     public function testOnRestApiSecurityCheckSkipsWhenEventIndicates(): void
     {
-        $mockRestRequest = $this->createMock(HttpRestRequest::class);
-
         $event = $this->createMock(RestApiSecurityCheckEvent::class);
         $event->expects($this->once())
             ->method('shouldSkipSecurityCheck')
             ->willReturn(true);
         $event->expects($this->once())
             ->method('getRestRequest')
-            ->willReturn($mockRestRequest);
+            ->willReturn($this->createMock(HttpRestRequest::class));
 
         $result = $this->authListener->onRestApiSecurityCheck($event);
 
@@ -349,7 +347,10 @@ class AuthorizationListenerTest extends TestCase
         $mockRestRequest->method('getRequestUserRole')->willReturn('patient');
         $mockRestRequest->expects($this->once())
             ->method('requestHasScopeEntity')
-            ->with($this->callback(static fn (ScopeEntity $scope): bool => $scope->getIdentifier() === 'patient/QuestionnaireResponse.c'))
+            ->with($this->callback(static function (ScopeEntity $scope): bool {
+                self::assertSame('patient/QuestionnaireResponse.c', $scope->getIdentifier());
+                return true;
+            }))
             ->willReturn(true);
         $mockRestRequest->attributes = $mockAttributes;
 

@@ -66,9 +66,7 @@ class CcdaGeneratorTest extends TestCase
         // "exactly one" (CONF:1098-29584). Do not re-add the versioned templateId.
         $expectedOutput = file_get_contents(self::FIXTURE_DIR . 'ccda-example-response1.xml');
         self::assertNotFalse($expectedOutput, 'Failed to read expected fixture');
-
-        $dispatchTable = $this->createMock(EncounterccdadispatchTable::class);
-        $generator = new CcdaGenerator($dispatchTable);
+        $generator = new CcdaGenerator($this->createMock(EncounterccdadispatchTable::class));
 
         $actualOutput = $generator->normalize($inputData);
 
@@ -95,9 +93,7 @@ class CcdaGeneratorTest extends TestCase
         // known ONC SITE-passing document), not the sparse example input.
         $inputData = file_get_contents(self::FIXTURE_DIR . 'ccda-cert-data.xml');
         self::assertNotFalse($inputData, 'Failed to read input fixture');
-
-        $dispatchTable = $this->createMock(EncounterccdadispatchTable::class);
-        $generator = new CcdaGenerator($dispatchTable);
+        $generator = new CcdaGenerator($this->createMock(EncounterccdadispatchTable::class));
         $xml = $generator->normalize(trim($inputData));
         self::assertNotEmpty($xml, 'normalizereturned empty response');
 

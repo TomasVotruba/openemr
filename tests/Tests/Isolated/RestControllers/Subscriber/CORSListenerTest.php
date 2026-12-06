@@ -204,8 +204,7 @@ final class CORSListenerTest extends TestCase
 
     private function fireRequestEvent(HttpRestRequest $request): RequestEvent
     {
-        $kernel = $this->createMock(HttpKernelInterface::class);
-        $event = new RequestEvent($kernel, $request, HttpKernelInterface::MAIN_REQUEST);
+        $event = new RequestEvent($this->createMock(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST);
 
         $listener = new CORSListener();
         $listener->setAllowedOriginRegistry($this->buildRegistry());
@@ -215,8 +214,7 @@ final class CORSListenerTest extends TestCase
 
     private function fireResponseEvent(HttpRestRequest $request, Response $response): ResponseEvent
     {
-        $kernel = $this->createMock(HttpKernelInterface::class);
-        $event = new ResponseEvent($kernel, $request, HttpKernelInterface::MAIN_REQUEST, $response);
+        $event = new ResponseEvent($this->createMock(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST, $response);
 
         $listener = new CORSListener();
         $listener->setAllowedOriginRegistry($this->buildRegistry());

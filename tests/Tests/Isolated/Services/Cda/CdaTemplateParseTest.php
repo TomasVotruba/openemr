@@ -65,11 +65,9 @@ class CdaTemplateParseTest extends TestCase
                 'valueset_name' => '',
             ]);
 
-        $ed = $this->createMock(EventDispatcherInterface::class);
-
         $this->setProperty('templateData', []);
         $this->setProperty('codeService', $this->codeService);
-        $this->setProperty('ed', $ed);
+        $this->setProperty('ed', $this->createMock(EventDispatcherInterface::class));
         $this->setProperty('is_qrda_import', false);
         $this->setProperty('currentOid', '');
     }

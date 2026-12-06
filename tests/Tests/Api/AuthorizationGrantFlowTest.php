@@ -329,8 +329,7 @@ class AuthorizationGrantFlowTest extends TestCase
     private function createTestKernel(): OEHttpKernel
     {
         $dispatcher = new EventDispatcher();
-        $controller = $this->createMock(ControllerResolverInterface::class);
-        $kernel = new OEHttpKernel($dispatcher, $controller);
+        $kernel = new OEHttpKernel($dispatcher, $this->createMock(ControllerResolverInterface::class));
         // set our site_addr_oath so we use it properly
         $kernel->getGlobalsBag()->set('site_addr_oath', $this->getBaseUrlApi());
         $projectDir = $GLOBALS['webserver_root'] ?? dirname(__DIR__, 3);
