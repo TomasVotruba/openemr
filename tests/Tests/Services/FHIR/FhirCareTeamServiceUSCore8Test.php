@@ -225,15 +225,13 @@ class FhirCareTeamServiceUSCore8Test extends TestCase
     }
 
     /** @codeCoverageIgnore Data providers run before coverage instrumentation starts. */
-    public static function statusValuesProvider(): array
+    public static function statusValuesProvider(): \Iterator
     {
-        return [
-            'active' => ['active'],
-            'inactive' => ['inactive'],
-            'proposed' => ['proposed'],
-            'suspended' => ['suspended'],
-            'entered-in-error' => ['entered-in-error'],
-        ];
+        yield 'active' => ['active'];
+        yield 'inactive' => ['inactive'];
+        yield 'proposed' => ['proposed'];
+        yield 'suspended' => ['suspended'];
+        yield 'entered-in-error' => ['entered-in-error'];
     }
 
     #[Test]
@@ -735,18 +733,16 @@ class FhirCareTeamServiceUSCore8Test extends TestCase
     }
 
     /** @codeCoverageIgnore Data providers run before coverage instrumentation starts. */
-    public static function roleCodeMappingsProvider(): array
+    public static function roleCodeMappingsProvider(): \Iterator
     {
-        return [
-            'physician' => ['physician', '158965000'],
-            'nurse' => ['nurse', '224535009'],
-            'nurse_practitioner' => ['nurse_practitioner', '224571005'],
-            'physician_assistant' => ['physician_assistant', '449161006'],
-            'social_worker' => ['social_worker', '106328005'],
-            'pharmacist' => ['pharmacist', '46255001'],
-            'dietitian' => ['dietitian', '159033005'],
-            'caregiver' => ['caregiver', '133932002'],
-        ];
+        yield 'physician' => ['physician', '158965000'];
+        yield 'nurse' => ['nurse', '224535009'];
+        yield 'nurse_practitioner' => ['nurse_practitioner', '224571005'];
+        yield 'physician_assistant' => ['physician_assistant', '449161006'];
+        yield 'social_worker' => ['social_worker', '106328005'];
+        yield 'pharmacist' => ['pharmacist', '46255001'];
+        yield 'dietitian' => ['dietitian', '159033005'];
+        yield 'caregiver' => ['caregiver', '133932002'];
     }
 
     #[Test]

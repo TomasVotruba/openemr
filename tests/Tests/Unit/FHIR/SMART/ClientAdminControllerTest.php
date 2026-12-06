@@ -351,13 +351,11 @@ class ClientAdminControllerTest extends TestCase
      *
      * @codeCoverageIgnore Data providers run before coverage instrumentation starts.
      */
-    public static function actionDataProvider(): array
+    public static function actionDataProvider(): \Iterator
     {
-        return [
-            'list action' => ['list', Response::HTTP_OK],
-            'empty action defaults to list' => ['', Response::HTTP_OK],
-            'token tools action' => [ClientAdminController::TOKEN_TOOLS_ACTION, Response::HTTP_OK],
-        ];
+        yield 'list action' => ['list', Response::HTTP_OK];
+        yield 'empty action defaults to list' => ['', Response::HTTP_OK];
+        yield 'token tools action' => [ClientAdminController::TOKEN_TOOLS_ACTION, Response::HTTP_OK];
     }
 
     #[DataProvider('actionDataProvider')]

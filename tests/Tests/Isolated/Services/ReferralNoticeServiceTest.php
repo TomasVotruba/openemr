@@ -72,7 +72,11 @@ final class ReferralNoticeServiceTest extends TestCase
      */
     public static function offProvider(): array
     {
-        return ['tracking off' => ['0', '1'], 'notices off' => ['1', '0'], 'both off' => ['0', '0']];
+        return [
+            'tracking off' => ['0', '1'],
+            'notices off' => ['1', '0'],
+            'both off' => ['0', '0'],
+        ];
     }
 
     /**

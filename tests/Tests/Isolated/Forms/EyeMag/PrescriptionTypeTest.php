@@ -47,7 +47,12 @@ class PrescriptionTypeTest extends TestCase
      */
     public static function unknownRefractionMethodProvider(): array
     {
-        return [[''], ['ctl'], ['BOGUS'], ['Wearing']];
+        return [
+            [''],
+            ['ctl'],
+            ['BOGUS'],
+            ['Wearing'],
+        ];
     }
 
     #[DataProvider('unknownRefractionMethodProvider')]
@@ -87,7 +92,12 @@ class PrescriptionTypeTest extends TestCase
      */
     public static function unrecognizedLensCodeProvider(): array
     {
-        return [[''], ['4'], ['Single'], ['x']];
+        return [
+            [''],
+            ['4'],
+            ['Single'],
+            ['x'],
+        ];
     }
 
     /**
@@ -117,7 +127,12 @@ class PrescriptionTypeTest extends TestCase
      */
     public static function unrecognizedLensLabelProvider(): array
     {
-        return [[''], ['0'], ['single'], ['Varifocal']];
+        return [
+            [''],
+            ['0'],
+            ['single'],
+            ['Varifocal'],
+        ];
     }
 
     #[DataProvider('unrecognizedLensLabelProvider')]

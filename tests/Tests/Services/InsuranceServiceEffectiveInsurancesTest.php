@@ -334,7 +334,12 @@ final class InsuranceServiceEffectiveInsurancesTest extends TestCase
      */
     public static function unreadableDays(): array
     {
-        return ['blank' => [''], 'zero' => ['0000-00-00'], 'a zero datetime' => ['0000-00-00 00:00:00'], 'the display format' => ['11/04/2026']];
+        return [
+            'blank' => [''],
+            'zero' => ['0000-00-00'],
+            'a zero datetime' => ['0000-00-00 00:00:00'],
+            'the display format' => ['11/04/2026'],
+        ];
     }
 
     /**
@@ -356,7 +361,13 @@ final class InsuranceServiceEffectiveInsurancesTest extends TestCase
      */
     public static function unreadablePatientIds(): array
     {
-        return ['NULL, as a session without a patient holds' => [null], 'zero' => [0], 'blank' => [''], 'negative' => [-1], 'not a number' => ['12abc']];
+        return [
+            'NULL, as a session without a patient holds' => [null],
+            'zero' => [0],
+            'blank' => [''],
+            'negative' => [-1],
+            'not a number' => ['12abc'],
+        ];
     }
 
     /**

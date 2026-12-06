@@ -60,16 +60,14 @@ class ResourceConstraintFiltererTest extends TestCase {
     }
 
     /** @codeCoverageIgnore Data providers run before coverage instrumentation starts. */
-    public static function observationAccessProvider() : array {
-        return [
-            ['social-history', 'user/Observation.s', true, ['social-history', 'survey']],
-            ['social-history', 'user/Observation.r', true, ['social-history', 'survey']],
-            ['social-history', 'user/Observation.s', false, ['vital-signs']],
-            ['laboratory', 'user/Observation.s', true, ['laboratory']],
-            ['laboratory', 'user/Observation.s', true, ['laboratory', 'social-history']],
-            ['laboratory', 'user/Observation.s', true, ['laboratory', 'vital-signs']],
-            ['social-history', 'user/Observation.s', false, ['survey', 'vital-signs']],
-        ];
+    public static function observationAccessProvider() : \Iterator {
+        yield ['social-history', 'user/Observation.s', true, ['social-history', 'survey']];
+        yield ['social-history', 'user/Observation.r', true, ['social-history', 'survey']];
+        yield ['social-history', 'user/Observation.s', false, ['vital-signs']];
+        yield ['laboratory', 'user/Observation.s', true, ['laboratory']];
+        yield ['laboratory', 'user/Observation.s', true, ['laboratory', 'social-history']];
+        yield ['laboratory', 'user/Observation.s', true, ['laboratory', 'vital-signs']];
+        yield ['social-history', 'user/Observation.s', false, ['survey', 'vital-signs']];
     }
 
     #[DataProvider("observationAccessProvider")]
@@ -97,15 +95,13 @@ class ResourceConstraintFiltererTest extends TestCase {
     }
 
     /** @codeCoverageIgnore Data providers run before coverage instrumentation starts. */
-    public static function conditionAccessProvider() : array {
-        return [
-            ['encounter-diagnosis', 'user/Condition.s', true, 'encounter-diagnosis'],
-            ['encounter-diagnosis', 'user/Condition.r', true, 'encounter-diagnosis'],
-            ['health-concern', 'user/Condition.r', true, 'health-concern'],
-            ['health-concern', 'user/Condition.s', true, 'health-concern'],
-            ['problem-list-item', 'user/Condition.r', false, 'problem-list-item'],
-            ['problem-list-item', 'user/Condition.s', false, 'problem-list-item'],
-        ];
+    public static function conditionAccessProvider() : \Iterator {
+        yield ['encounter-diagnosis', 'user/Condition.s', true, 'encounter-diagnosis'];
+        yield ['encounter-diagnosis', 'user/Condition.r', true, 'encounter-diagnosis'];
+        yield ['health-concern', 'user/Condition.r', true, 'health-concern'];
+        yield ['health-concern', 'user/Condition.s', true, 'health-concern'];
+        yield ['problem-list-item', 'user/Condition.r', false, 'problem-list-item'];
+        yield ['problem-list-item', 'user/Condition.s', false, 'problem-list-item'];
     }
 
     #[DataProvider("conditionAccessProvider")]

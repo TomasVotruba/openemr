@@ -277,94 +277,92 @@ class FhirObservationAdvanceDirectiveServiceUSCore8Test extends TestCase
     }
 
     /** @codeCoverageIgnore Data providers run before coverage instrumentation starts. */
-    public static function allSupportedCodesProvider(): array
+    public static function allSupportedCodesProvider(): \Iterator
     {
         // This will be populated in setUp, but we need to return static data
-        return [
-            'Living Will - 75320-2' => [
-                'testData' => [
-                    'code' => 'LOINC:75320-2',
-                    'code_coding' => [
-                        [
-                            'system' => 'http://loinc.org',
-                            'code' => '75320-2',
-                            'display' => 'Advance directive - living will'
-                        ]
-                    ],
-                    'ob_type' => 'assessment',
-                    'ob_status' => 'final',
-                    'puuid' => 'test-uuid',
-                    'uuid' => 'test-obs-uuid',
-                    'date' => '2024-01-15',
-                    'value' => 'http://loinc.org:LA33-6',
-                    'value_code_description' => 'Yes'
+        yield 'Living Will - 75320-2' => [
+            'testData' => [
+                'code' => 'LOINC:75320-2',
+                'code_coding' => [
+                    [
+                        'system' => 'http://loinc.org',
+                        'code' => '75320-2',
+                        'display' => 'Advance directive - living will'
+                    ]
                 ],
-                'expectedCode' => '75320-2',
-                'expectedDisplay' => 'Advance directive - living will'
+                'ob_type' => 'assessment',
+                'ob_status' => 'final',
+                'puuid' => 'test-uuid',
+                'uuid' => 'test-obs-uuid',
+                'date' => '2024-01-15',
+                'value' => 'http://loinc.org:LA33-6',
+                'value_code_description' => 'Yes'
             ],
-            'Power of Attorney - 75787-2' => [
-                'testData' => [
-                    'code' => 'LOINC:75787-2',
-                    'code_coding' => [
-                        [
-                            'system' => 'http://loinc.org',
-                            'code' => '75787-2',
-                            'display' => 'Advance directive - medical power of attorney'
-                        ]
-                    ],
-                    'ob_type' => 'assessment',
-                    'ob_status' => 'final',
-                    'puuid' => 'test-uuid',
-                    'uuid' => 'test-obs-uuid',
-                    'date' => '2024-02-20',
-                    'value' => 'http://loinc.org:LA33-6',
-                    'value_code_description' => 'Yes'
+            'expectedCode' => '75320-2',
+            'expectedDisplay' => 'Advance directive - living will'
+        ];
+        yield 'Power of Attorney - 75787-2' => [
+            'testData' => [
+                'code' => 'LOINC:75787-2',
+                'code_coding' => [
+                    [
+                        'system' => 'http://loinc.org',
+                        'code' => '75787-2',
+                        'display' => 'Advance directive - medical power of attorney'
+                    ]
                 ],
-                'expectedCode' => '75787-2',
-                'expectedDisplay' => 'Advance directive - medical power of attorney'
+                'ob_type' => 'assessment',
+                'ob_status' => 'final',
+                'puuid' => 'test-uuid',
+                'uuid' => 'test-obs-uuid',
+                'date' => '2024-02-20',
+                'value' => 'http://loinc.org:LA33-6',
+                'value_code_description' => 'Yes'
             ],
-            'DNR Order - 78823-2' => [
-                'testData' => [
-                    'code' => 'LOINC:78823-2',
-                    'code_coding' => [
-                        [
-                            'system' => 'http://loinc.org',
-                            'code' => '78823-2',
-                            'display' => 'Do not resuscitate order'
-                        ]
-                    ],
-                    'ob_type' => 'assessment',
-                    'ob_status' => 'final',
-                    'puuid' => 'test-uuid',
-                    'uuid' => 'test-obs-uuid',
-                    'date' => '2024-03-10',
-                    'value' => 'http://loinc.org:LA33-6',
-                    'value_code_description' => 'Yes'
+            'expectedCode' => '75787-2',
+            'expectedDisplay' => 'Advance directive - medical power of attorney'
+        ];
+        yield 'DNR Order - 78823-2' => [
+            'testData' => [
+                'code' => 'LOINC:78823-2',
+                'code_coding' => [
+                    [
+                        'system' => 'http://loinc.org',
+                        'code' => '78823-2',
+                        'display' => 'Do not resuscitate order'
+                    ]
                 ],
-                'expectedCode' => '78823-2',
-                'expectedDisplay' => 'Do not resuscitate order'
+                'ob_type' => 'assessment',
+                'ob_status' => 'final',
+                'puuid' => 'test-uuid',
+                'uuid' => 'test-obs-uuid',
+                'date' => '2024-03-10',
+                'value' => 'http://loinc.org:LA33-6',
+                'value_code_description' => 'Yes'
             ],
-            'Generic ADI - 42348-3' => [
-                'testData' => [
-                    'code' => 'LOINC:42348-3',
-                    'code_coding' => [
-                        [
-                            'system' => 'http://loinc.org',
-                            'code' => '42348-3',
-                            'display' => 'Advance directive'
-                        ]
-                    ],
-                    'ob_type' => 'assessment',
-                    'ob_status' => 'final',
-                    'puuid' => 'test-uuid',
-                    'uuid' => 'test-obs-uuid',
-                    'date' => '2024-04-05',
-                    'value' => 'http://loinc.org:LA32-8',
-                    'value_code_description' => 'No'
+            'expectedCode' => '78823-2',
+            'expectedDisplay' => 'Do not resuscitate order'
+        ];
+        yield 'Generic ADI - 42348-3' => [
+            'testData' => [
+                'code' => 'LOINC:42348-3',
+                'code_coding' => [
+                    [
+                        'system' => 'http://loinc.org',
+                        'code' => '42348-3',
+                        'display' => 'Advance directive'
+                    ]
                 ],
-                'expectedCode' => '42348-3',
-                'expectedDisplay' => 'Advance directive'
-            ]
+                'ob_type' => 'assessment',
+                'ob_status' => 'final',
+                'puuid' => 'test-uuid',
+                'uuid' => 'test-obs-uuid',
+                'date' => '2024-04-05',
+                'value' => 'http://loinc.org:LA32-8',
+                'value_code_description' => 'No'
+            ],
+            'expectedCode' => '42348-3',
+            'expectedDisplay' => 'Advance directive'
         ];
     }
 
@@ -503,13 +501,11 @@ class FhirObservationAdvanceDirectiveServiceUSCore8Test extends TestCase
     }
 
     /** @codeCoverageIgnore Data providers run before coverage instrumentation starts. */
-    public static function valueSetCodesProvider(): array
+    public static function valueSetCodesProvider(): \Iterator
     {
-        return [
-            'Yes - SNOMED-CT:373066001' => ['373066001', 'SNOMED-CT:373066001', 'Yes', FhirCodeSystemConstants::SNOMED_CT],
-            'No - SNOMED-CT:373067005' => ['373067005', 'SNOMED-CT:373067005', 'No', FhirCodeSystemConstants::SNOMED_CT],
-            'Unknown - DataAbsentReason:unknown' => ['unknown', 'DataAbsentReason:unknown', 'Unknown', FhirCodeSystemConstants::DATA_ABSENT_REASON_CODE_SYSTEM]
-        ];
+        yield 'Yes - SNOMED-CT:373066001' => ['373066001', 'SNOMED-CT:373066001', 'Yes', FhirCodeSystemConstants::SNOMED_CT];
+        yield 'No - SNOMED-CT:373067005' => ['373067005', 'SNOMED-CT:373067005', 'No', FhirCodeSystemConstants::SNOMED_CT];
+        yield 'Unknown - DataAbsentReason:unknown' => ['unknown', 'DataAbsentReason:unknown', 'Unknown', FhirCodeSystemConstants::DATA_ABSENT_REASON_CODE_SYSTEM];
     }
 
     #[Test]

@@ -63,111 +63,128 @@ class FhirPatientServiceQueryTest extends TestCase
     }
 
     /** @codeCoverageIgnore Data providers run before coverage instrumentation starts. */
-    public static function searchParameter(): array
+    public static function searchParameter(): \Iterator
     {
-
-        return [
-            ['identifier', 'test-fixture-789456'],
-            ['gender', 'male'],
-            ['gender', 'female'],
-            ['gender', 'unknown'], // handle unknown gender's
-
-            // need to do a bunch of identifier tests to make sure our token searching is working.
-
-            ['address:contains', 'Avenue'],
-            ['address:prefix', '789'],
-            ['address', '789'], // default is :prefix
-            ['address:contains', 'Diego'],
-            ['address:exact', '400 West Broadway'],
-
-            // name searches
-            ['name', 'Ilias'], // first name
-            ['name', 'Ilias'],
-            ['name', 'Johnny'],
-            ['name', 'Jenane'],
-            ['name', 'Mr.'], // title
-
-            // if someone does a full timestamp birthdate, this tests the full timestamp parser even though
-            // birthdate is just a date not a datetime
-            ['birthdate', '1960-01-01T13:25:60'],
-
-            // now combinations of birthdates
-            ['birthdate', '1945'], // search by year
-            ['birthdate', '1945-02'], // search by year, month
-            ['birthdate', '1945-02-14'], // search by year, month, day
-
-            // now let's do it with our equality search which should be the same
-            ['birthdate', 'eq1945'], // search by year
-            ['birthdate', 'eq1945-02'], // search by year, month
-            ['birthdate', 'eq1945-02-14'], // search by year, month, day
-
-            // now inequality search
-            ['birthdate', 'ne1945'], // search by year
-            ['birthdate', 'ne1945-02'], // search by year, month
-            ['birthdate', 'ne1945-02-14'], // search by year, month, day
-
-            // now we will do less than, only 1 patient in data set has DOB of 1933-03-22
-            ['birthdate', 'lt1934'], // search by year
-            ['birthdate', 'lt1933-04'], // search by year, month
-            ['birthdate', 'lt1933-03-23'], // search by year, month, day
-
-            // now we will do ends before, only 1 patient in data set has DOB of 1933-03-22
-            ['birthdate', 'eb1934'], // search by year
-            ['birthdate', 'eb1933-04'], // search by year, month
-            ['birthdate', 'eb1933-03-23'], // search by year, month, day
-
-            // now we will do greater than, only 1 patient in data set has DOB of 1977-05-02
-            ['birthdate', 'gt1976'], // search by year
-            ['birthdate', 'gt1977-04'], // search by year, month
-            ['birthdate', 'gt1977-05-01'], // search by year, month, day
-
-            // now we will do starts after, only 1 patient in data set has DOB of 1977-05-02
-            ['birthdate', 'sa1976'], // search by year
-            ['birthdate', 'sa1977-04'], // search by year, month
-            ['birthdate', 'sa1977-05-01'], // search by year, month, day
-
-            // now we will do less than or equal to, only 1 patient in data set has DOB of 1933-03-22
-            ['birthdate', 'le1933'], // search by year
-            ['birthdate', 'le1933-03'], // search by year, month
-            ['birthdate', 'le1933-03-22'], // search by year, month, day
-
-            // now we will do greater than or equal to, only 1 patient in data set has DOB of 1977-05-02
-            ['birthdate', 'ge1977'], // search by year
-            ['birthdate', 'ge1977-05'], // search by year, month
-            ['birthdate', 'ge1977-05-02'], // search by year, month, day
-
-            // range searches for dates.
-
-            ['email', 'info@pennfirm.com'],
-            ['family', 'Moses'],
-            ['gender', 'male'],
-            ['given', 'Eduardo'],
-            ['name', 'Mr.'],
-            ['name', 'Ilias'],
-            ['name', 'Johnny'],
-            ['name', 'Jenane'],
-            ['phone', '(619) 555-4859'],
-            ['phone', '(619) 555-7821'],
-            ['phone', '(619) 555-7822'],
-            ['telecom', 'info@pennfirm.com'],
-            ['telecom', '(619) 555-4859'],
-            ['telecom', '(619) 555-7821'],
-            ['telecom', '(619) 555-7822'],
-        ];
+        yield ['identifier', 'test-fixture-789456'];
+        yield ['gender', 'male'];
+        yield ['gender', 'female'];
+        yield ['gender', 'unknown'];
+        // handle unknown gender's
+        // need to do a bunch of identifier tests to make sure our token searching is working.
+        yield ['address:contains', 'Avenue'];
+        yield ['address:prefix', '789'];
+        yield ['address', '789'];
+        // default is :prefix
+        yield ['address:contains', 'Diego'];
+        yield ['address:exact', '400 West Broadway'];
+        // name searches
+        yield ['name', 'Ilias'];
+        // first name
+        yield ['name', 'Ilias'];
+        yield ['name', 'Johnny'];
+        yield ['name', 'Jenane'];
+        yield ['name', 'Mr.'];
+        // title
+        // if someone does a full timestamp birthdate, this tests the full timestamp parser even though
+        // birthdate is just a date not a datetime
+        yield ['birthdate', '1960-01-01T13:25:60'];
+        // now combinations of birthdates
+        yield ['birthdate', '1945'];
+        // search by year
+        yield ['birthdate', '1945-02'];
+        // search by year, month
+        yield ['birthdate', '1945-02-14'];
+        // search by year, month, day
+        // now let's do it with our equality search which should be the same
+        yield ['birthdate', 'eq1945'];
+        // search by year
+        yield ['birthdate', 'eq1945-02'];
+        // search by year, month
+        yield ['birthdate', 'eq1945-02-14'];
+        // search by year, month, day
+        // now inequality search
+        yield ['birthdate', 'ne1945'];
+        // search by year
+        yield ['birthdate', 'ne1945-02'];
+        // search by year, month
+        yield ['birthdate', 'ne1945-02-14'];
+        // search by year, month, day
+        // now we will do less than, only 1 patient in data set has DOB of 1933-03-22
+        yield ['birthdate', 'lt1934'];
+        // search by year
+        yield ['birthdate', 'lt1933-04'];
+        // search by year, month
+        yield ['birthdate', 'lt1933-03-23'];
+        // search by year, month, day
+        // now we will do ends before, only 1 patient in data set has DOB of 1933-03-22
+        yield ['birthdate', 'eb1934'];
+        // search by year
+        yield ['birthdate', 'eb1933-04'];
+        // search by year, month
+        yield ['birthdate', 'eb1933-03-23'];
+        // search by year, month, day
+        // now we will do greater than, only 1 patient in data set has DOB of 1977-05-02
+        yield ['birthdate', 'gt1976'];
+        // search by year
+        yield ['birthdate', 'gt1977-04'];
+        // search by year, month
+        yield ['birthdate', 'gt1977-05-01'];
+        // search by year, month, day
+        // now we will do starts after, only 1 patient in data set has DOB of 1977-05-02
+        yield ['birthdate', 'sa1976'];
+        // search by year
+        yield ['birthdate', 'sa1977-04'];
+        // search by year, month
+        yield ['birthdate', 'sa1977-05-01'];
+        // search by year, month, day
+        // now we will do less than or equal to, only 1 patient in data set has DOB of 1933-03-22
+        yield ['birthdate', 'le1933'];
+        // search by year
+        yield ['birthdate', 'le1933-03'];
+        // search by year, month
+        yield ['birthdate', 'le1933-03-22'];
+        // search by year, month, day
+        // now we will do greater than or equal to, only 1 patient in data set has DOB of 1977-05-02
+        yield ['birthdate', 'ge1977'];
+        // search by year
+        yield ['birthdate', 'ge1977-05'];
+        // search by year, month
+        yield ['birthdate', 'ge1977-05-02'];
+        // search by year, month, day
+        // range searches for dates.
+        yield ['email', 'info@pennfirm.com'];
+        yield ['family', 'Moses'];
+        yield ['gender', 'male'];
+        yield ['given', 'Eduardo'];
+        yield ['name', 'Mr.'];
+        yield ['name', 'Ilias'];
+        yield ['name', 'Johnny'];
+        yield ['name', 'Jenane'];
+        yield ['phone', '(619) 555-4859'];
+        yield ['phone', '(619) 555-7821'];
+        yield ['phone', '(619) 555-7822'];
+        yield ['telecom', 'info@pennfirm.com'];
+        yield ['telecom', '(619) 555-4859'];
+        yield ['telecom', '(619) 555-7821'];
+        yield ['telecom', '(619) 555-7822'];
     }
 
     /** @codeCoverageIgnore Data providers run before coverage instrumentation starts. */
-    public static function searchParameterCompound(): array
+    public static function searchParameterCompound(): \Iterator
     {
-        return [
-            ['birthdate', 'le1960-01-01', 'name:contains', 'lias'], // check operators and comparators work combined
-            ['birthdate', '1945', 'name', 'Moses'], // check defaults work
-            ['birthdate', '1945', 'family', 'Moses'], // check birthdate+family works
-            ['name', 'Ilias', 'birthdate', '1933-03'], // check name+birthdate work
-            ['gender', 'female', 'name', 'Ilias'], // check gender+name works
-            ['birthdate', '1933-03', 'gender', 'female'], // check birthdate+gender works
-            ['name', 'Moses', 'gender', 'male'],
-        ];
+        yield ['birthdate', 'le1960-01-01', 'name:contains', 'lias'];
+        // check operators and comparators work combined
+        yield ['birthdate', '1945', 'name', 'Moses'];
+        // check defaults work
+        yield ['birthdate', '1945', 'family', 'Moses'];
+        // check birthdate+family works
+        yield ['name', 'Ilias', 'birthdate', '1933-03'];
+        // check name+birthdate work
+        yield ['gender', 'female', 'name', 'Ilias'];
+        // check gender+name works
+        yield ['birthdate', '1933-03', 'gender', 'female'];
+        // check birthdate+gender works
+        yield ['name', 'Moses', 'gender', 'male'];
     }
 
     #[Test]

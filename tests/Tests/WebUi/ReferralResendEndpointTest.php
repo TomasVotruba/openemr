@@ -78,7 +78,10 @@ final class ReferralResendEndpointTest extends TestCase
      */
     public static function endpointProvider(): array
     {
-        return ['re-send' => [self::RESEND], 'confirm a Direct reply' => [self::CONFIRM_REPLY]];
+        return [
+            're-send' => [self::RESEND],
+            'confirm a Direct reply' => [self::CONFIRM_REPLY],
+        ];
     }
 
     /**

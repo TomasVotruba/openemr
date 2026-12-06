@@ -872,75 +872,73 @@ class FhirDocumentReferenceAdvanceCareDirectiveServiceUSCore8Test extends TestCa
     }
 
     /** @codeCoverageIgnore Data providers run before coverage instrumentation starts. */
-    public static function advanceDirectiveDataProvider(): array
+    public static function advanceDirectiveDataProvider(): \Iterator
     {
         // Note: This will be called before setUp(), so we create minimal data here
-        return [
-            'Living Will' => [
-                [
-                    'uuid' => 'test-uuid-1',
-                    'puuid' => 'patient-uuid-1',
-                    'name' => 'living_will.pdf',
-                    'category_codes' => 'LOINC:86533-7',
-                    'status' => 'current',
-                    'created_date' => '2024-01-01',
-                    'location' => 'EHR',
-                    'mimetype' => 'application/pdf',
-                ],
-                '86533-7'
+        yield 'Living Will' => [
+            [
+                'uuid' => 'test-uuid-1',
+                'puuid' => 'patient-uuid-1',
+                'name' => 'living_will.pdf',
+                'category_codes' => 'LOINC:86533-7',
+                'status' => 'current',
+                'created_date' => '2024-01-01',
+                'location' => 'EHR',
+                'mimetype' => 'application/pdf',
             ],
-            'Power of Attorney' => [
-                [
-                    'uuid' => 'test-uuid-2',
-                    'puuid' => 'patient-uuid-1',
-                    'name' => 'poa.pdf',
-                    'category_codes' => 'LOINC:64298-3',
-                    'status' => 'current',
-                    'created_date' => '2024-01-01',
-                    'location' => 'EHR',
-                    'mimetype' => 'application/pdf',
-                ],
-                '64298-3'
+            '86533-7'
+        ];
+        yield 'Power of Attorney' => [
+            [
+                'uuid' => 'test-uuid-2',
+                'puuid' => 'patient-uuid-1',
+                'name' => 'poa.pdf',
+                'category_codes' => 'LOINC:64298-3',
+                'status' => 'current',
+                'created_date' => '2024-01-01',
+                'location' => 'EHR',
+                'mimetype' => 'application/pdf',
             ],
-            'DNR Order' => [
-                [
-                    'uuid' => 'test-uuid-3',
-                    'puuid' => 'patient-uuid-1',
-                    'name' => 'dnr.pdf',
-                    'category_codes' => 'LOINC:84095-9',
-                    'status' => 'current',
-                    'created_date' => '2024-01-01',
-                    'location' => 'EHR',
-                    'mimetype' => 'application/pdf',
-                ],
-                '84095-9'
+            '64298-3'
+        ];
+        yield 'DNR Order' => [
+            [
+                'uuid' => 'test-uuid-3',
+                'puuid' => 'patient-uuid-1',
+                'name' => 'dnr.pdf',
+                'category_codes' => 'LOINC:84095-9',
+                'status' => 'current',
+                'created_date' => '2024-01-01',
+                'location' => 'EHR',
+                'mimetype' => 'application/pdf',
             ],
-            'Mental Health Directive' => [
-                [
-                    'uuid' => 'test-uuid-4',
-                    'puuid' => 'patient-uuid-1',
-                    'name' => 'mental_health.pdf',
-                    'category_codes' => 'LOINC:104144-1',
-                    'status' => 'current',
-                    'created_date' => '2024-01-01',
-                    'location' => 'EHR',
-                    'mimetype' => 'application/pdf',
-                ],
-                '104144-1'
+            '84095-9'
+        ];
+        yield 'Mental Health Directive' => [
+            [
+                'uuid' => 'test-uuid-4',
+                'puuid' => 'patient-uuid-1',
+                'name' => 'mental_health.pdf',
+                'category_codes' => 'LOINC:104144-1',
+                'status' => 'current',
+                'created_date' => '2024-01-01',
+                'location' => 'EHR',
+                'mimetype' => 'application/pdf',
             ],
-            'Generic Advance Directive' => [
-                [
-                    'uuid' => 'test-uuid-5',
-                    'puuid' => 'patient-uuid-1',
-                    'name' => 'advance_directive.pdf',
-                    'category_codes' => 'LOINC:42348-3',
-                    'status' => 'current',
-                    'created_date' => '2024-01-01',
-                    'location' => 'EHR',
-                    'mimetype' => 'application/pdf',
-                ],
-                '42348-3'
+            '104144-1'
+        ];
+        yield 'Generic Advance Directive' => [
+            [
+                'uuid' => 'test-uuid-5',
+                'puuid' => 'patient-uuid-1',
+                'name' => 'advance_directive.pdf',
+                'category_codes' => 'LOINC:42348-3',
+                'status' => 'current',
+                'created_date' => '2024-01-01',
+                'location' => 'EHR',
+                'mimetype' => 'application/pdf',
             ],
+            '42348-3'
         ];
     }
 

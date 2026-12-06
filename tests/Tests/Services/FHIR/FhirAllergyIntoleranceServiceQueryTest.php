@@ -95,23 +95,19 @@ class FhirAllergyIntoleranceServiceQueryTest extends TestCase
      *
      * @codeCoverageIgnore Data providers run before coverage instrumentation starts.
      */
-    public static function searchParameterPatientReferenceDataProvider(): array
+    public static function searchParameterPatientReferenceDataProvider(): \Iterator
     {
-        return [
-            ['patient', "Patient/:uuid1"],
-            ['patient', ":uuid1"],
-//             make sure we can handle different ids
-            ['patient', "Patient/:uuid2"],
-            ['patient', ":uuid2"],
-
-            // full URL resolution
-            ["patient", self::getReferenceURL("Patient/:uuid1")],
-            ["patient", self::getReferenceURL("Patient/:uuid2")],
-
-            // select reference value on multiple voices
-            ['patient', "Patient/:uuid1,Patient/:uuid2"],
-            ['patient', ":uuid1,:uuid2"],
-        ];
+        yield ['patient', "Patient/:uuid1"];
+        yield ['patient', ":uuid1"];
+        //             make sure we can handle different ids
+        yield ['patient', "Patient/:uuid2"];
+        yield ['patient', ":uuid2"];
+        // full URL resolution
+        yield ["patient", self::getReferenceURL("Patient/:uuid1")];
+        yield ["patient", self::getReferenceURL("Patient/:uuid2")];
+        // select reference value on multiple voices
+        yield ['patient', "Patient/:uuid1,Patient/:uuid2"];
+        yield ['patient', ":uuid1,:uuid2"];
     }
 
     /**

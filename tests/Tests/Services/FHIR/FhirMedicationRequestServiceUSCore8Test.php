@@ -632,18 +632,16 @@ class FhirMedicationRequestServiceUSCore8Test extends TestCase
     }
 
     /** @codeCoverageIgnore Data providers run before coverage instrumentation starts. */
-    public static function validStatusProvider(): array
+    public static function validStatusProvider(): \Iterator
     {
-        return [
-            'active' => ['active'],
-            'on-hold' => ['on-hold'],
-            'cancelled' => ['cancelled'],
-            'completed' => ['completed'],
-            'entered-in-error' => ['entered-in-error'],
-            'stopped' => ['stopped'],
-            'draft' => ['draft'],
-            'unknown' => ['unknown']
-        ];
+        yield 'active' => ['active'];
+        yield 'on-hold' => ['on-hold'];
+        yield 'cancelled' => ['cancelled'];
+        yield 'completed' => ['completed'];
+        yield 'entered-in-error' => ['entered-in-error'];
+        yield 'stopped' => ['stopped'];
+        yield 'draft' => ['draft'];
+        yield 'unknown' => ['unknown'];
     }
 
     #[Test]
@@ -659,18 +657,16 @@ class FhirMedicationRequestServiceUSCore8Test extends TestCase
     }
 
     /** @codeCoverageIgnore Data providers run before coverage instrumentation starts. */
-    public static function validIntentProvider(): array
+    public static function validIntentProvider(): \Iterator
     {
-        return [
-            'proposal' => ['proposal'],
-            'plan' => ['plan'],
-            'order' => ['order'],
-            'original-order' => ['original-order'],
-            'reflex-order' => ['reflex-order'],
-            'filler-order' => ['filler-order'],
-            'instance-order' => ['instance-order'],
-            'option' => ['option']
-        ];
+        yield 'proposal' => ['proposal'];
+        yield 'plan' => ['plan'];
+        yield 'order' => ['order'];
+        yield 'original-order' => ['original-order'];
+        yield 'reflex-order' => ['reflex-order'];
+        yield 'filler-order' => ['filler-order'];
+        yield 'instance-order' => ['instance-order'];
+        yield 'option' => ['option'];
     }
 
     #[Test]

@@ -17,17 +17,16 @@ class NumberToTextTest extends TestCase
         $this->assertEquals($text, $ntt->convert(), "'$numeral' converts to '$text'");
     }
     /** @codeCoverageIgnore Data providers run before coverage instrumentation starts. */
-    public static function cases(): array
+    public static function cases(): \Iterator
     {
-        return [ [ 0,     'zero'],
-                  [ 1,     'one'],
-                  [ 14000, 'fourteen thousand'],
-                  [ 9,     'nine'],
-                  [ 99,    'ninety-nine'],
-                  [ 100,   'one hundred'],
-                  [ 1000,  'one thousand'],
-                  [ 1111,  'one thousand one hundred eleven'],
-                  ];
+        yield [ 0,     'zero'];
+        yield [ 1,     'one'];
+        yield [ 14000, 'fourteen thousand'];
+        yield [ 9,     'nine'];
+        yield [ 99,    'ninety-nine'];
+        yield [ 100,   'one hundred'];
+        yield [ 1000,  'one thousand'];
+        yield [ 1111,  'one thousand one hundred eleven'];
     }
 }
 /*

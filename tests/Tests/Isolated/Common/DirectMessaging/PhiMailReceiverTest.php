@@ -419,7 +419,10 @@ final class PhiMailReceiverTest extends TestCase
      */
     public static function textTypeProvider(): array
     {
-        return ['plain' => ['text/plain'], 'HTML' => ['text/html']];
+        return [
+            'plain' => ['text/plain'],
+            'HTML' => ['text/html'],
+        ];
     }
 
     #[DataProvider('textTypeProvider')]

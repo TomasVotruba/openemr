@@ -409,34 +409,32 @@ class FhirPatientServiceUSCore8Test extends TestCase
     }
 
     /** @codeCoverageIgnore Data providers run before coverage instrumentation starts. */
-    public static function invalidDataProvider(): array
+    public static function invalidDataProvider(): \Iterator
     {
-        return [
-            'no identifier' => [
-                [
-                    'uuid' => 'test-uuid',
-                    'fname' => 'John',
-                    'lname' => 'Doe',
-                    'administrative_sex' => 'Male'
-                    // Missing identifier
-                ]
-            ],
-            'no name' => [
-                [
-                    'uuid' => 'test-uuid',
-                    'ss' => '123-45-6789',
-                    'administrative_sex' => 'Male'
-                    // Missing name
-                ]
-            ],
-            'no gender' => [
-                [
-                    'uuid' => 'test-uuid',
-                    'fname' => 'John',
-                    'lname' => 'Doe',
-                    'ss' => '123-45-6789'
-                    // Missing gender
-                ]
+        yield 'no identifier' => [
+            [
+                'uuid' => 'test-uuid',
+                'fname' => 'John',
+                'lname' => 'Doe',
+                'administrative_sex' => 'Male'
+                // Missing identifier
+            ]
+        ];
+        yield 'no name' => [
+            [
+                'uuid' => 'test-uuid',
+                'ss' => '123-45-6789',
+                'administrative_sex' => 'Male'
+                // Missing name
+            ]
+        ];
+        yield 'no gender' => [
+            [
+                'uuid' => 'test-uuid',
+                'fname' => 'John',
+                'lname' => 'Doe',
+                'ss' => '123-45-6789'
+                // Missing gender
             ]
         ];
     }

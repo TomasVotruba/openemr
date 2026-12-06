@@ -40,7 +40,12 @@ class IssuePanelTest extends TestCase
      */
     public static function derivedPanelProvider(): array
     {
-        return [['FH'], ['SOCH'], ['ROS'], ['CHRONIC']];
+        return [
+            ['FH'],
+            ['SOCH'],
+            ['ROS'],
+            ['CHRONIC'],
+        ];
     }
 
     public function testEveryFilterBindsItsSubtypeRatherThanInterpolatingIt(): void
